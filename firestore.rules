@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// Deny-all rules: browsers can never read or write any document, in any collection.
+//
+// The website saves contact messages (collection "contact_messages") and rate-limit counters
+// (collection "rateLimits") through the Firebase Admin SDK on the server. The Admin SDK uses a
+// service account and is NOT limited by these rules, so only your own server can write, and
+// nobody can read the data from a browser. Read your messages in the Firebase console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
