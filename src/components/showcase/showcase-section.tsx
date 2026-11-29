@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Globe } from "lucide-react";
 import { clientSites, hostOf } from "@/data/client-sites";
 import { projectsContent } from "@/config/site";

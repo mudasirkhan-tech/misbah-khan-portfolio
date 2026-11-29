@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { milestones, stations } from "@/data/journey";
 import { journeyContent } from "@/config/site";
 import { Reveal } from "@/components/ui/motion";
@@ -35,6 +35,7 @@ export function Journey() {
   const track = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: track, offset: ["start 80%", "end 55%"] });
+  const full = useMotionValue(1); // a fixed, fully drawn value for reduced motion (keeps both branches a MotionValue)
   const draw = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 });
   const inView = useInView(track, { margin: "120px" });
   const [reached, setReached] = useState(0);
@@ -87,7 +88,7 @@ export function Journey() {
               <path d={PATH} fill="none" stroke="#fff" strokeOpacity="0.1" strokeWidth="2" />
             </svg>
             <svg aria-hidden viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full">
-              <motion.path d={PATH} fill="none" stroke="url(#jp)" strokeWidth="3.5" strokeLinecap="round" style={{ pathLength: reduce ? 1 : draw, filter: "drop-shadow(0 0 7px #f5b942)" }} />
+              <motion.path d={PATH} fill="none" stroke="url(#jp)" strokeWidth="3.5" strokeLinecap="round" style={{ pathLength: reduce ? full : draw, filter: "drop-shadow(0 0 7px #f5b942)" }} />
               {NODES.map((n, i) => {
                 const on = reached > i, c = stations[i].color;
                 return (
@@ -130,7 +131,7 @@ export function Journey() {
           {/* Phones and tablets: vertical */}
           <ol className="relative space-y-4 pl-9 lg:hidden">
             <span aria-hidden className="absolute bottom-2 left-[0.9rem] top-2 w-px bg-white/10" />
-            <motion.span aria-hidden style={{ scaleY: reduce ? 1 : draw }} className="absolute bottom-2 left-[0.9rem] top-2 w-px origin-top bg-linear-to-b from-ruby via-amber-400 to-yellow-300 shadow-[0_0_10px_#f5b942]" />
+            <motion.span aria-hidden style={{ scaleY: reduce ? full : draw }} className="absolute bottom-2 left-[0.9rem] top-2 w-px origin-top bg-linear-to-b from-ruby via-amber-400 to-yellow-300 shadow-[0_0_10px_#f5b942]" />
             {stations.map((s, i) => {
               const on = reached > i;
               return (
